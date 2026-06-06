@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Management System</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#bff5ff;
+}
+
+.container{
+    width:80%;
+    margin:auto;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+
+button{
+    padding:10px 20px;
+    margin:5px 0;
+    cursor:pointer;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+table,th,td{
+    border:1px solid black;
+}
+
+th,td{
+    padding:10px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Student Management System</h1>
+
+<input type="text" id="name" placeholder="Student Name">
+
+<input type="text" id="father" placeholder="Father Name">
+
+<input type="number" id="Practical" placeholder="practical Marks">
+
+<input type="number" id="Theory" placeholder="Theory Marks">
+
+<input type="number" id="ES" placeholder="ES Marks">
+
+<button onclick="addStudent()">Add Student</button>
+
+<br><br>
+
+<input type="text" id="search" placeholder="Search Student">
+
+<button onclick="searchStudent()">Search</button>
+
+<br><br>
+
+<input type="text" id="deleteName" placeholder="Student Name To Delete">
+
+<button onclick="deleteStudent()">Delete</button>
+
+<table>
+
+<thead>
+<tr>
+<th>Roll No</th>
+<th>Name</th>
+<th>Father</th>
+<th>Total</th>
+<th>%</th>
+<th>Grade</th>
+</tr>
+</thead>
+
+<tbody id="studentTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+let students = [];
+
+function addStudent(){
+
+let name=document.getElementById("name").value;
+let father=document.getElementById("father").value;
+
+let Practical=parseInt(document.getElementById("Practical").value);
+let Theory=parseInt(document.getElementById("Theory").value);
+let ES=parseInt(document.getElementById("ES").value);
+
+let total=Practical+Theory+ES;
+
+let percentage=(total/300*100).toFixed(2);
+
+let grade="Fail";
+
+if(percentage>=80)
+grade="A+";
+
+else if(percentage>=60)
+grade="B";
+
+else if(percentage>=50)
+grade="C";
+
+students.push({
+name,
+father,
+total,
+percentage,
+grade
+});
+
+displayStudents(students);
+
+document.getElementById("name").value="";
+document.getElementById("father").value="";
+document.getElementById("Practical").value="";
+document.getElementById("Theory").value="";
+document.getElementById("ES").value="";
+}
+
+function displayStudents(data){
+
+let table=document.getElementById("studentTable");
+
+table.innerHTML="";
+
+for(let i=0;i<data.length;i++){
+
+table.innerHTML+=`
+<tr>
+<td>${i+1}</td>
+<td>${data[i].name}</td>
+<td>${data[i].father}</td>
+<td>${data[i].total}</td>
+<td>${data[i].percentage}%</td>
+<td>${data[i].grade}</td>
+</tr>
+`;
+}
+}
+
+function searchStudent(){
+
+let search=document
+.getElementById("search")
+.value
+.toLowerCase();
+
+let result=students.filter(student =>
+student.name.toLowerCase().includes(search)
+);
+
+displayStudents(result);
+}
+
+function deleteStudent(){
+
+let deleteName=document
+.getElementById("deleteName")
+.value
+.toLowerCase();
+
+students=students.filter(student =>
+student.name.toLowerCase()!==deleteName
+);
+
+displayStudents(students);
+
+document.getElementById("deleteName").value="";
+}
+
+</script>
+
+</body>
+</html>
